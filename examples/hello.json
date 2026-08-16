@@ -1,0 +1,10 @@
+{
+  "workers": 4,
+  "tasks": [
+    { "name": "拉代码", "do": "echo", "arg": "git pull 完了" },
+    { "name": "跑测试", "depends": ["拉代码"], "do": "sleep", "arg": "200ms" },
+    { "name": "构建", "depends": ["跑测试"], "do": "echo", "arg": "build ok" },
+    { "name": "打包", "depends": ["构建"], "do": "echo", "arg": "tar 好了" },
+    { "name": "通知", "depends": ["打包"], "do": "echo", "arg": "发群消息" }
+  ]
+}
